@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#2064df">
+<title>أكاديمية لجنة التنظيم - أنوار رسالة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Animated background particles -->
+<div id="particles-bg"></div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast"></div>
+
+<!-- Sound toggle -->
+<button class="sound-fab" id="soundBtn" onclick="toggleSound()" aria-label="صوت">
+  <span id="soundIcon">🔊</span>
+</button>
+
+<!-- ====================================================
+     WRAPPER
+===================================================== -->
+<div class="wrapper">
+
+<!-- ══════════════ HERO / HOME ══════════════ -->
+<section id="homePage" class="page active">
+
+  <!-- Top nav bar -->
+  <nav class="topnav">
+    <div class="topnav-brand">
+      <img src="images/logo-icon.svg" alt="" class="nav-logo-icon" onerror="this.style.display='none'">
+      <span>أنوار رسالة</span>
+    </div>
+    <button class="nav-admin-btn" onclick="goToPage('adminLoginPage')">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      المشرف
+    </button>
+  </nav>
+
+  <!-- Hero section -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌙 رمضان مبارك</div>
+      <h1 class="hero-title">
+        أكاديمية لجنة التنظيم
+        <span class="hero-title-accent">أنوار رسالة</span>
+      </h1>
+      <p class="hero-subtitle" id="site-subtitle">أهلاً بك يا بطل! استعد تكون جزء من أحسن لجنة في النشاط 💙</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="stat-num" id="hs-steps">5</span><span class="stat-lbl">خطوات تدريب</span></div>
+        <div class="hero-stat"><span class="stat-num" id="hs-qcount">30</span><span class="stat-lbl">سؤال تقييم</span></div>
+        <div class="hero-stat"><span class="stat-num" id="hs-badges">6</span><span class="stat-lbl">شارة إنجاز</span></div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-glow"></div>
+      <img src="images/mascot.png" alt="مسئول التنظيم" class="hero-mascot" id="hero-mascot">
+    </div>
+  </div>
+
+  <!-- Cards grid -->
+  <div class="home-grid">
+    <button class="home-card card-primary" onclick="goToPage('trainingPage')">
+      <div class="hc-icon">📚</div>
+      <div class="hc-text">
+        <div class="hc-title">التدريب الشامل</div>
+        <div class="hc-sub">5 خطوات احترافية</div>
+      </div>
+      <div class="hc-arrow">←</div>
+    </button>
+
+    <button class="home-card card-green" onclick="goToPage('registrationPage')">
+      <div class="hc-icon">📝</div>
+      <div class="hc-text">
+        <div class="hc-title">اختبار التقييم</div>
+        <div class="hc-sub">اجمع نقاط وتصدّر</div>
+      </div>
+      <div class="hc-arrow">←</div>
+    </button>
+
+    <button class="home-card card-purple" onclick="goToPage('flashcardsPage')">
+      <div class="hc-icon">💡</div>
+      <div class="hc-text">
+        <div class="hc-title">Flash Cards</div>
+        <div class="hc-sub">مراجعة سريعة</div>
+      </div>
+      <div class="hc-arrow">←</div>
+    </button>
+
+    <button class="home-card card-orange" onclick="goToPage('simulationPage')">
+      <div class="hc-icon">🎯</div>
+      <div class="hc-text">
+        <div class="hc-title">محاكاة المواقف</div>
+        <div class="hc-sub">مواقف حقيقية</div>
+      </div>
+      <div class="hc-arrow">←</div>
+    </button>
+
+    <button class="home-card card-red" onclick="goToPage('speedQuizPage')">
+      <div class="hc-icon">⚡</div>
+      <div class="hc-text">
+        <div class="hc-title">اختبار السرعة</div>
+        <div class="hc-sub">15 ثانية لكل سؤال</div>
+      </div>
+      <div class="hc-arrow">←</div>
+    </button>
+
+    <button class="home-card card-gold" onclick="goToPage('leaderboardPage')">
+      <div class="hc-icon">🏆</div>
+      <div class="hc-text">
+        <div class="hc-title">لوحة المتصدرين</div>
+        <div class="hc-sub">تنافس وتصدّر</div>
+      </div>
+      <div class="hc-arrow">←</div>
+    </button>
+
+    <button class="home-card card-pink" onclick="goToPage('badgesPage')" style="grid-column: span 2;">
+      <div class="hc-icon">🏅</div>
+      <div class="hc-text">
+        <div class="hc-title">شاراتي وإنجازاتي</div>
+        <div class="hc-sub">اجمع كل الشارات</div>
+      </div>
+      <div class="hc-arrow">←</div>
+    </button>
+  </div>
+
+  <!-- Team image -->
+  <div class="team-section">
+    <img src="images/team.png" alt="فريق لجنة التنظيم" class="team-img" id="team-img">
+    <p class="team-caption" id="team-caption">فريق لجنة التنظيم - أنوار رسالة العاشر من رمضان 💙</p>
+  </div>
+
+  <footer class="home-footer">
+    <p>صُنع بـ ❤️ لمتطوعي أنوار رسالة · العاشر من رمضان</p>
+  </footer>
+</section>
+
+<!-- ══════════════ TRAINING PAGE ══════════════ -->
+<section id="trainingPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goToPage('homePage')">← رجوع</button>
+    <h2 class="page-title" id="training-title">الدليل الشامل للتنظيم</h2>
+  </div>
+
+  <div class="page-body">
+    <p class="page-intro" id="training-desc">لجنة التنظيم من أهم لجان أنوار رسالة.. إحنا صورة النشاط وحلقة الوصل اللي بتظهر الكورس بأفضل صورة!</p>
+
+    <!-- Progress map -->
+    <div class="progress-card">
+      <h3 class="progress-title">🗺️ خريطة تقدمك</h3>
+      <div class="progress-track" id="progressMap">
+        <!-- Filled dynamically -->
+      </div>
+    </div>
+
+    <!-- Steps container - filled dynamically -->
+    <div id="steps-container"></div>
+
+    <!-- Ending card -->
+    <div class="ending-card">
+      <div class="ending-icon">💙</div>
+      <h3>ختام التدريب</h3>
+      <p id="ending-text">كده نكون خلصنا الشرح.. ربنا يوفقكم ويعينكم ويجعل كل ما تقدموه في ميزان حسناتكم.</p>
+      <h2 id="ending-dua">اللهم استعملنا ولا تستبدلنا</h2>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ REGISTRATION PAGE ══════════════ -->
+<section id="registrationPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goToPage('homePage')">← رجوع</button>
+    <h2 class="page-title">تسجيل بياناتك</h2>
+  </div>
+  <div class="page-body">
+    <div class="reminder-banner" id="reminder-banner">
+      💡 تأكد من كتابة الإيميل ورقم الموبايل بنفس الطريقة كل مرة عشان نقاطك تتجمع
+    </div>
+    <div class="form-card">
+      <div class="alert-box" id="validationAlert">من فضلك كمّل كل البيانات بشكل صحيح.</div>
+      <div class="form-group">
+        <label class="form-label">الاسم ثلاثي</label>
+        <input class="form-input" type="text" id="fullName" placeholder="أحمد محمد علي">
+      </div>
+      <div class="form-group">
+        <label class="form-label">العمر</label>
+        <input class="form-input" type="number" id="age" placeholder="25" min="10" max="99">
+      </div>
+      <div class="form-group">
+        <label class="form-label">بريد Gmail</label>
+        <input class="form-input" type="email" id="email" placeholder="example@gmail.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">رقم الموبايل</label>
+        <input class="form-input" type="tel" id="phone" placeholder="01xxxxxxxxx">
+      </div>
+      <button class="btn-primary btn-full" onclick="startQuiz()">🚀 ابدأ الاختبار وجمع نقاط</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ QUIZ PAGE ══════════════ -->
+<section id="quizPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goToPage('registrationPage')">← رجوع</button>
+    <h2 class="page-title">اختبار التقييم</h2>
+  </div>
+  <div class="page-body">
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quiz-prog-fill"></div>
+    </div>
+    <div class="quiz-info-bar" id="quizProgress">10 أسئلة عشوائية</div>
+    <div id="quiz-container"></div>
+    <button class="btn-primary btn-full" id="submit-btn" style="display:none;margin-top:18px;" onclick="calculateResult()">
+      ✅ إنهاء الاختبار
+    </button>
+  </div>
+</section>
+
+<!-- ══════════════ RESULT PAGE ══════════════ -->
+<section id="resultPage" class="page">
+  <div class="page-body" style="text-align:center;padding-top:40px;">
+    <div class="result-circle" id="result-circle">
+      <span id="score-display">0</span>
+      <small>نقطة</small>
+    </div>
+    <h2 class="result-title" id="result-title">عاش يا بطل! 🎉</h2>
+    <p class="result-details" id="score-details"></p>
+    <div class="result-success" id="success-msg" style="display:none;">
+      ✅ تم تسجيل نقاطك بنجاح! رصيدك بيزيد 🚀
+    </div>
+    <div class="result-actions">
+      <button class="btn-primary" onclick="startQuiz(true)">🔄 العب تاني</button>
+      <button class="btn-outline" onclick="goToPage('homePage')">🏠 الرئيسية</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FLASH CARDS PAGE ══════════════ -->
+<section id="flashcardsPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goToPage('homePage')">← رجوع</button>
+    <h2 class="page-title">Flash Cards 💡</h2>
+  </div>
+  <div class="page-body">
+    <p class="page-intro">اضغط على الكارت عشان تشوف الإجابة</p>
+    <div class="fc-wrap" onclick="flipCard()">
+      <div class="fc" id="flashcard">
+        <div class="fc-front" id="fc-front">اضغط للبدء 🚀</div>
+        <div class="fc-back" id="fc-back">الإجابة هتظهر هنا</div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="fc-btn" onclick="prevCard()">◀ السابق</button>
+      <span class="fc-counter" id="fc-counter">1 / 10</span>
+      <button class="fc-btn" onclick="nextCard()">التالي ▶</button>
+    </div>
+    <div class="fc-hint">💡 اضغط على الكارت للقلب</div>
+  </div>
+</section>
+
+<!-- ══════════════ SIMULATION PAGE ══════════════ -->
+<section id="simulationPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goToPage('homePage')">← رجوع</button>
+    <h2 class="page-title">🎯 محاكاة المواقف</h2>
+  </div>
+  <div class="page-body">
+    <div id="sim-container"></div>
+    <button class="btn-outline btn-full" style="margin-top:16px;" onclick="renderSimulation()">🔄 موقف جديد</button>
+  </div>
+</section>
+
+<!-- ══════════════ SPEED QUIZ PAGE ══════════════ -->
+<section id="speedQuizPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goToPage('homePage')">← رجوع</button>
+    <h2 class="page-title">⚡ اختبار السرعة</h2>
+  </div>
+  <div class="page-body">
+    <div id="speed-start">
+      <div class="speed-intro-card">
+        <div class="speed-intro-icon">⚡</div>
+        <h3>قواعد اختبار السرعة</h3>
+        <ul class="speed-rules">
+          <li>🕐 كل سؤال عندك 15 ثانية</li>
+          <li>🚀 كلما أجبت أسرع كسبت أكتر</li>
+          <li>🔥 المتتاليات بتضيف نقاط إضافية</li>
+        </ul>
+        <button class="btn-primary btn-full" onclick="startSpeedQuiz()">⚡ ابدأ الاختبار</button>
+      </div>
+    </div>
+    <div id="speed-quiz" style="display:none;">
+      <div class="speed-stats-bar">
+        <div class="sq-stat"><div class="sq-val" id="sq-score">0</div><div class="sq-lbl">نقاط</div></div>
+        <div class="sq-stat"><div class="sq-val" id="sq-qnum">1/10</div><div class="sq-lbl">سؤال</div></div>
+        <div class="sq-stat"><div class="sq-val" id="sq-streak">0🔥</div><div class="sq-lbl">متتالية</div></div>
+      </div>
+      <div class="timer-track"><div class="timer-fill" id="sq-timer"></div></div>
+      <div id="sq-box"></div>
+    </div>
+    <div id="speed-result" style="display:none;">
+      <div class="result-card-speed">
+        <div class="speed-result-emoji" id="sq-emoji">🎉</div>
+        <h2 id="sq-final">0 نقطة</h2>
+        <p id="sq-msg"></p>
+        <button class="btn-primary btn-full" onclick="startSpeedQuiz()">🔄 العب تاني</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ LEADERBOARD PAGE ══════════════ -->
+<section id="leaderboardPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goToPage('homePage')">← رجوع</button>
+    <h2 class="page-title">🏆 لوحة المتصدرين</h2>
+  </div>
+  <div class="page-body">
+    <div class="lb-podium" id="lb-podium"></div>
+    <ul class="lb-list" id="leaderboard-list"></ul>
+  </div>
+</section>
+
+<!-- ══════════════ BADGES PAGE ══════════════ -->
+<section id="badgesPage" class="page">
+  <div class="page-header">
+    <button class="back-btn" onclick="goToPage('homePage')">← رجوع</button>
+    <h2 class="page-title">🏅 شاراتي</h2>
+  </div>
+  <div class="page-body">
+    <div class="badges-progress-wrap">
+      <div class="badges-progress-bar"><div id="badges-prog-fill" class="badges-prog-fill"></div></div>
+      <span id="badges-prog-text">0 / 6</span>
+    </div>
+    <div class="badges-grid" id="badges-grid"></div>
+  </div>
+</section>
+
+<!-- ══════════════ ADMIN LOGIN ══════════════ -->
+<section id="adminLoginPage" class="page">
+  <div class="admin-login-wrap">
+    <div class="admin-login-card">
+      <div class="admin-lock-icon">🔐</div>
+      <h2>لوحة تحكم المشرف</h2>
+      <p>أدخل بياناتك للمتابعة</p>
+      <input class="admin-inp" type="text" id="adminUser" placeholder="اسم المستخدم" autocomplete="off">
+      <input class="admin-inp" type="password" id="adminPass" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')adminLogin()">
+      <div class="admin-err" id="adminErr">❌ بيانات خاطئة، حاول تاني</div>
+      <button class="btn-primary btn-full" onclick="adminLogin()">🔓 دخول</button>
+      <button class="btn-ghost" onclick="goToPage('homePage')" style="margin-top:12px;width:100%;">← رجوع للرئيسية</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ADMIN DASHBOARD ══════════════ -->
+<section id="adminPage" class="page admin-page">
+
+  <!-- Admin Topbar -->
+  <div class="admin-topbar">
+    <div class="admin-topbar-brand">
+      <span class="admin-topbar-icon">⚙️</span>
+      <span>لوحة التحكم</span>
+    </div>
+    <button class="admin-logout-btn" onclick="adminLogout()">خروج 🚪</button>
+  </div>
+
+  <!-- Admin Tab Navigation -->
+  <div class="admin-tabnav" id="admin-tabnav">
+    <button class="atab active" data-tab="tab-general"   onclick="switchAdminTab(this,'tab-general')">🏠 عام</button>
+    <button class="atab" data-tab="tab-steps"    onclick="switchAdminTab(this,'tab-steps')">📚 الخطوات</button>
+    <button class="atab" data-tab="tab-quiz"     onclick="switchAdminTab(this,'tab-quiz')">❓ الأسئلة</button>
+    <button class="atab" data-tab="tab-sim"      onclick="switchAdminTab(this,'tab-sim')">🎯 المحاكاة</button>
+    <button class="atab" data-tab="tab-media"    onclick="switchAdminTab(this,'tab-media')">🖼️ الوسائط</button>
+    <button class="atab" data-tab="tab-colors"   onclick="switchAdminTab(this,'tab-colors')">🎨 الألوان</button>
+    <button class="atab" data-tab="tab-stats"    onclick="switchAdminTab(this,'tab-stats')">📊 إحصائيات</button>
+    <button class="atab" data-tab="tab-password" onclick="switchAdminTab(this,'tab-password')">🔑 الباسورد</button>
+  </div>
+
+  <div class="admin-body">
+
+    <!-- ─── TAB GENERAL ─── -->
+    <div class="atab-content active" id="tab-general">
+      <h3 class="admin-section-title">✏️ النصوص الرئيسية</h3>
+      <div class="admin-field-group">
+        <label>عنوان الصفحة (Hero Title)</label>
+        <input type="text" class="admin-input" id="adm-site-title" placeholder="أكاديمية لجنة التنظيم">
+      </div>
+      <div class="admin-field-group">
+        <label>الوصف تحت العنوان</label>
+        <input type="text" class="admin-input" id="adm-site-subtitle">
+      </div>
+      <div class="admin-field-group">
+        <label>نص تذكير التسجيل</label>
+        <input type="text" class="admin-input" id="adm-reminder">
+      </div>
+      <div class="admin-field-group">
+        <label>عنوان صفحة التدريب</label>
+        <input type="text" class="admin-input" id="adm-training-title">
+      </div>
+      <div class="admin-field-group">
+        <label>وصف صفحة التدريب</label>
+        <textarea class="admin-input" id="adm-training-desc" rows="2"></textarea>
+      </div>
+      <div class="admin-field-group">
+        <label>نص الختام</label>
+        <textarea class="admin-input" id="adm-ending" rows="2"></textarea>
+      </div>
+      <div class="admin-field-group">
+        <label>الدعاء الختامي</label>
+        <input type="text" class="admin-input" id="adm-dua">
+      </div>
+      <div class="admin-field-group">
+        <label>تعليق صورة الفريق</label>
+        <input type="text" class="admin-input" id="adm-team-caption">
+      </div>
+      <button class="admin-btn-save" onclick="saveGeneral()">💾 حفظ النصوص</button>
+    </div>
+
+    <!-- ─── TAB STEPS ─── -->
+    <div class="atab-content" id="tab-steps">
+      <div class="admin-section-header">
+        <h3 class="admin-section-title">📚 خطوات التدريب</h3>
+        <button class="admin-btn-add" onclick="addNewStep()">+ إضافة خطوة</button>
+      </div>
+      <div id="admin-steps-list"></div>
+    </div>
+
+    <!-- ─── TAB QUIZ ─── -->
+    <div class="atab-content" id="tab-quiz">
+      <div class="admin-section-header">
+        <h3 class="admin-section-title">❓ بنك الأسئلة</h3>
+        <button class="admin-btn-add" onclick="addNewQuestion()">+ سؤال جديد</button>
+      </div>
+      <p class="admin-hint">الإجابة الصحيحة مميزة باللون الأخضر — اضغط على أي خيار لتحديده كإجابة صحيحة</p>
+      <div id="admin-quiz-list"></div>
+    </div>
+
+    <!-- ─── TAB SIMULATION ─── -->
+    <div class="atab-content" id="tab-sim">
+      <div class="admin-section-header">
+        <h3 class="admin-section-title">🎯 مواقف المحاكاة</h3>
+        <button class="admin-btn-add" onclick="addNewSim()">+ موقف جديد</button>
+      </div>
+      <div id="admin-sim-list"></div>
+    </div>
+
+    <!-- ─── TAB MEDIA ─── -->
+    <div class="atab-content" id="tab-media">
+      <h3 class="admin-section-title">🖼️ إدارة الصور والـ GIF</h3>
+      <p class="admin-hint">يمكنك تغيير الصور بإدخال رابط مباشر (URL). للـ GIF ضع رابط مباشر من Giphy أو Tenor.</p>
+
+      <div class="media-grid" id="admin-media-grid">
+        <div class="media-item">
+          <label>صورة الـ Mascot (الشخصية)</label>
+          <img id="prev-mascot" src="images/mascot.png" class="media-preview" alt="">
+          <input type="text" class="admin-input" id="media-mascot" placeholder="رابط الصورة أو GIF">
+          <button class="admin-btn-sm" onclick="applyMedia('mascot','media-mascot','prev-mascot','hero-mascot')">تطبيق</button>
+        </div>
+        <div class="media-item">
+          <label>صورة الفريق</label>
+          <img id="prev-team" src="images/team.png" class="media-preview" alt="">
+          <input type="text" class="admin-input" id="media-team" placeholder="رابط الصورة أو GIF">
+          <button class="admin-btn-sm" onclick="applyMedia('team','media-team','prev-team','team-img')">تطبيق</button>
+        </div>
+      </div>
+
+      <h3 class="admin-section-title" style="margin-top:24px;">🖼️ صور الخطوات</h3>
+      <p class="admin-hint">أدخل رابط صورة أو GIF لكل خطوة من خطوات التدريب.</p>
+      <div id="admin-step-images"></div>
+      <button class="admin-btn-save" onclick="saveStepImages()">💾 حفظ صور الخطوات</button>
+    </div>
+
+    <!-- ─── TAB COLORS ─── -->
+    <div class="atab-content" id="tab-colors">
+      <h3 class="admin-section-title">🎨 تخصيص الألوان</h3>
+      <div class="color-grid">
+        <div class="color-row"><label>اللون الرئيسي الداكن</label><input type="color" id="clr-primary" value="#2064df" oninput="previewColor('--clr-primary',this.value)"></div>
+        <div class="color-row"><label>اللون الرئيسي الفاتح</label><input type="color" id="clr-light" value="#d7eaf9" oninput="previewColor('--clr-light',this.value)"></div>
+        <div class="color-row"><label>لون التمييز (Accent)</label><input type="color" id="clr-accent" value="#e63946" oninput="previewColor('--clr-accent',this.value)"></div>
+        <div class="color-row"><label>لون الخلفية</label><input type="color" id="clr-bg" value="#f0f7ff" oninput="previewColor('--clr-bg',this.value)"></div>
+        <div class="color-row"><label>لون النجاح</label><input type="color" id="clr-success" value="#22b573" oninput="previewColor('--clr-success',this.value)"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="admin-btn-save" onclick="saveColors()">💾 حفظ الألوان</button>
+        <button class="admin-btn-save" style="background:#888;" onclick="resetColors()">↩️ إعادة الافتراضي</button>
+      </div>
+    </div>
+
+    <!-- ─── TAB STATS ─── -->
+    <div class="atab-content" id="tab-stats">
+      <h3 class="admin-section-title">📊 إحصائيات المتطوعين</h3>
+      <div class="admin-stats-grid" id="admin-stats-grid"></div>
+      <h3 class="admin-section-title" style="margin-top:20px;">🏆 أعلى النقاط</h3>
+      <ul class="lb-list" id="admin-lb-list"></ul>
+      <h3 class="admin-section-title" style="margin-top:20px;">🏅 الشارات المكتسبة</h3>
+      <div id="admin-badges-list"></div>
+      <button class="admin-btn-save" style="background:#e63946;margin-top:18px;" onclick="clearAllData()">🗑️ مسح كل البيانات</button>
+    </div>
+
+    <!-- ─── TAB PASSWORD ─── -->
+    <div class="atab-content" id="tab-password">
+      <h3 class="admin-section-title">🔑 تغيير بيانات الدخول</h3>
+      <div class="admin-field-group"><label>اسم المستخدم الجديد</label><input type="text" class="admin-input" id="new-username" placeholder="admin"></div>
+      <div class="admin-field-group"><label>كلمة المرور الجديدة</label><input type="password" class="admin-input" id="new-password"></div>
+      <div class="admin-field-group"><label>تأكيد كلمة المرور</label><input type="password" class="admin-input" id="confirm-password"></div>
+      <button class="admin-btn-save" onclick="changePassword()">🔒 تحديث البيانات</button>
+    </div>
+
+  </div><!-- /admin-body -->
+</section>
+
+</div><!-- /wrapper -->
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
